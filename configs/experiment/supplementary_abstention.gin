@@ -1,0 +1,7 @@
+audit_config.model_id = "gemini-2.0-pro"
+audit_config.dataset_key = "ddi"
+audit_config.manifest_path = "data/ddi/manifest.csv"
+audit_config.prompt_id = "p4"
+audit_config.ece_bins = 10
+audit_config.bootstrap_iters = 10000
+audit_config.bootstrap_alpha = 0.05

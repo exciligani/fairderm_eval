@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fairderm-eval"
+version = "0.1.0"
+description = "Multi-dataset fairness, explainability, and calibration audit of multimodal LLMs for melanoma diagnosis across skin tones"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["dermatology", "fairness", "explainability", "calibration", "multimodal-llm", "melanoma"]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-learn>=1.3",
+    "gin-config>=0.5.0",
+    "absl-py>=2.0",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+baselines = ["torch>=2.2", "torchvision>=0.17"]
+providers = ["openai>=1.30", "anthropic>=0.34", "google-generativeai>=0.7", "transformers>=4.44", "accelerate>=0.33"]
+explain = ["sentence-transformers>=3.0", "bert-score>=0.3.13"]
+dev = ["pytest>=8.0", "ruff>=0.6", "black>=24.0", "isort>=5.13", "mypy>=1.10", "statsmodels>=0.14"]
+
+[project.scripts]
+fairderm-eval = "fairderm_eval.cli.__main__:entrypoint"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fairderm_eval = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4", "RET"]
+ignore = ["B008"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+src_paths = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = false
+mypy_path = "src"
+files = ["src/fairderm_eval"]
+
+[[tool.mypy.overrides]]
+module = [
+    "gin.*",
+    "absl.*",
+    "torchvision.*",
+    "transformers.*",
+    "sentence_transformers.*",
+    "bert_score.*",
+    "openai.*",
+    "anthropic.*",
+    "google.*",
+    "google_generativeai.*",
+    "sklearn.*",
+    "scipy.*",
+    "PIL.*",
+]
+ignore_missing_imports = true

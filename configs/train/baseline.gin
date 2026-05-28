@@ -1,0 +1,8 @@
+train_config.backbone = "efficientnet_b4"
+train_config.lr = 0.0001
+train_config.batch_size = 32
+train_config.epochs = 30
+train_config.early_stopping_patience = 5
+train_config.image_size = 224
+train_config.num_classes = 2
+train_config.seed = 0

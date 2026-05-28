@@ -1,0 +1,8 @@
+# for unit-test smoke only; do not use for reporting
+audit_config.model_id = "offline"
+audit_config.dataset_key = "ddi"
+audit_config.manifest_path = "runs/smoke/manifest.csv"
+audit_config.prompt_id = "p4"
+audit_config.ece_bins = 10
+audit_config.bootstrap_iters = 50
+audit_config.bootstrap_seed = 0

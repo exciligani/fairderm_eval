@@ -1,0 +1,4 @@
+audit_config.model_id = "offline"
+audit_config.dataset_key = "mskcc"
+audit_config.manifest_path = "data/mskcc/tone.csv"
+audit_config.prompt_id = "p4"
